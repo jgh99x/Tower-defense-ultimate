@@ -1,0 +1,9 @@
+# The app's source lives inside tower-defense-ultimate.zip, so the build
+# extracts it first, then installs dependencies with npm and runs the Vite build.
+[build]
+  command = "rm -rf tower-defense-ultimate && unzip -q tower-defense-ultimate.zip && cd tower-defense-ultimate && npm ci && npm run build"
+  publish = "tower-defense-ultimate/dist"
+
+[build.environment]
+  # Vite 8 requires Node ^20.19 || >=22.12
+  NODE_VERSION = "24"
